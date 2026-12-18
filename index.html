@@ -502,8 +502,10 @@
         <div class="envelope-closed"></div>
         <p class="small-label">A LITTLE SOMETHING</p>
         <h1 class="script-title">just for you</h1>
-        <input type="password" id="pass-input" class="pass-input" placeholder="اكتبي الباسورد هنا...">
-        <button class="btn-primary" onclick="checkPassword()">UNLOCK 🔓</button>
+        <form id="unlock-form" style="display: contents;">
+            <input type="password" id="pass-input" class="pass-input" placeholder="اكتبي الباسورد هنا..." autocomplete="off">
+            <button type="submit" class="btn-primary">UNLOCK 🔓</button>
+        </form>
         <p id="error-msg" class="error-msg"></p>
     </div>
 
@@ -653,8 +655,9 @@
         const memoryVideo = document.getElementById('memory-video');
         let wasPlayingBeforeVideo = false;
 
-        document.getElementById('pass-input').addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') checkPassword();
+        document.getElementById('unlock-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            checkPassword();
         });
 
         function checkPassword() {
