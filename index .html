@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Marioma 💙</title>
+    <style>
+        :root {
+            --primary-blue: #234b7a;
+            --dark-blue: #183659;
+            --light-blue: #4a7ab5;
+            --bg-paper: #f7f9fc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-paper);
+            background-image: radial-gradient(#d0dce8 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--primary-blue);
+            font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .screen {
+            width: 100%;
+            max-width: 480px;
+            min-height: 100vh;
+            padding: 25px 20px;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        #screen-main.active {
+            justify-content: flex-start;
+            padding-top: 35px;
+            padding-bottom: 50px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* SCREEN 1: PASSWORD */
+        .envelope-closed {
+            width: 140px;
+            height: 95px;
+            background: var(--primary-blue);
+            border-radius: 8px;
+            position: relative;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px rgba(35, 75, 122, 0.25);
+            overflow: hidden;
+        }
+
+        .envelope-closed::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-left: 70px solid transparent;
+            border-right: 70px solid transparent;
+            border-top: 52px solid var(--light-blue);
+            z-index: 2;
+        }
+
+        .envelope-closed::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            border-left: 70px solid #1d3f66;
+            border-right: 70px solid #1d3f66;
+            border-top: 48px solid transparent;
+            z-index: 1;
+        }
+
+        .small-label {
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #6b88aa;
+            margin-bottom: 5px;
+        }
+
+        .script-title {
+            font-family: 'Brush Script MT', 'Segoe Script', cursive, sans-serif;
+            font-size: 40px;
+            color: var(--primary-blue);
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+
+        .pass-input {
+            width: 240px;
+            padding: 12px 20px;
+            border-radius: 30px;
+            border: 2px solid #cbd8e8;
+            background: #fff;
+            text-align: center;
+            font-size: 18px;
+            color: var(--primary-blue);
+            outline: none;
+            margin-bottom: 18px;
+            transition: 0.3s;
+            font-family: inherit;
+        }
+
+        .pass-input:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 4px rgba(35, 75, 122, 0.1);
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: #fff;
+            border: none;
+            padding: 12px 38px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            box-shadow: 0 6px 15px rgba(35, 75, 122, 0.25);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: var(--dark-blue);
+            transform: translateY(-2px);
+        }
+
+        .error-msg {
+            color: #d9534f;
+            font-size: 14px;
+            margin-top: 12px;
+            min-height: 20px;
+            font-weight: 600;
+        }
+
+        /* SCREEN 2: OPEN ENVELOPE */
+        .envelope-open-wrapper {
+            position: relative;
+            width: 260px;
+            height: 210px;
+            margin: 20px auto 25px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .env-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 130px solid transparent;
+            border-right: 130px solid transparent;
+            border-bottom: 85px solid var(--light-blue);
+            z-index: 1;
+        }
+
+        .env-back {
+            position: absolute;
+            bottom: 0;
+            width: 260px;
+            height: 130px;
+            background: var(--dark-blue);
+            border-radius: 0 0 12px 12px;
+            z-index: 1;
+        }
+
+        .env-card {
+            position: relative;
+            width: 225px;
+            height: 155px;
+            background: #fff;
+            border-radius: 10px;
+            padding: 18px 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+            z-index: 2;
+            transform: translateY(-28px) rotate(-3deg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .env-card h2 {
+            font-family: 'Brush Script MT', 'Segoe Script', cursive, sans-serif;
+            font-size: 26px;
+            color: var(--primary-blue);
+            font-weight: 400;
+            line-height: 1.2;
+        }
+
+        .env-card span {
+            font-family: 'Brush Script MT', 'Segoe Script', cursive, sans-serif;
+            font-size: 28px;
+            color: var(--light-blue);
+            font-weight: 700;
+        }
+
+        .env-front {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 130px solid var(--primary-blue);
+            border-right: 130px solid #2b588c;
+            border-top: 70px solid transparent;
+            border-bottom: 60px solid var(--primary-blue);
+            border-radius: 0 0 12px 12px;
+            z-index: 3;
+        }
+
+        .env-heart {
+            position: absolute;
+            bottom: 15px;
+            right: 22px;
+            color: #79a6dc;
+            font-size: 18px;
+            z-index: 4;
+        }
+
+        .welcome-joke {
+            font-size: 19px;
+            font-weight: 700;
+            line-height: 1.7;
+            color: var(--primary-blue);
+            margin: 10px 0 25px;
+            padding: 0 10px;
+        }
+
+        /* SCREEN 3: MAIN SURPRISE */
+        .main-header {
+            font-family: 'Brush Script MT', 'Segoe Script', cursive, sans-serif;
+            font-size: 40px;
+            color: var(--primary-blue);
+            line-height: 1.2;
+            margin-bottom: 10px;
+            font-weight: 400;
+        }
+
+        .cake-container {
+            margin: 10px auto 15px;
+            width: 240px;
+        }
+
+        .sub-script {
+            font-family: 'Brush Script MT', 'Segoe Script', cursive, sans-serif;
+            font-size: 30px;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        .letter-box {
+            background: #fff;
+            border: 2px dashed #9cb7d9;
+            border-radius: 20px;
+            padding: 25px 20px;
+            margin: 10px 0 30px;
+            position: relative;
+            box-shadow: 0 8px 25px rgba(35, 75, 122, 0.08);
+            width: 100%;
+        }
+
+        .bow-badge {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--bg-paper);
+            padding: 0 12px;
+            font-size: 20px;
+        }
+
+        .letter-text {
+            font-size: 18px;
+            line-height: 1.9;
+            font-weight: 600;
+            color: var(--dark-blue);
+        }
+
+        .section-heading {
+            font-family: 'Brush Script MT', 'Segoe Script', cursive, sans-serif;
+            font-size: 34px;
+            color: var(--primary-blue);
+            margin: 15px 0 12px;
+            font-weight: 400;
+        }
+
+        .section-sub-ar {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin: 20px 0 15px;
+        }
+
+        /* Music Player Card */
+        .music-card {
+            background: var(--primary-blue);
+            color: #fff;
+            width: 100%;
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(35, 75, 122, 0.25);
+            margin-bottom: 30px;
+        }
+
+        .song-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .song-artist {
+            font-size: 14px;
+            color: #b8d0eb;
+            margin-bottom: 15px;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.25);
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 15px;
+            overflow: hidden;
+            direction: ltr;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: #fff;
+            border-radius: 5px;
+            transition: width 0.2s linear;
+        }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+            direction: ltr;
+        }
+
+        .ctrl-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 22px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .play-pause-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #fff;
+            color: var(--primary-blue);
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Polaroid Photo Gallery */
+        .gallery {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 26px;
+            margin-bottom: 30px;
+        }
+
+        .polaroid {
+            background: #fff;
+            padding: 12px 12px 20px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(35, 75, 122, 0.12);
+            border: 1px solid #e4ecf5;
+            transition: transform 0.3s ease;
+        }
+
+        .polaroid:nth-child(odd) {
+            transform: rotate(-1.2deg);
+        }
+
+        .polaroid:nth-child(even) {
+            transform: rotate(1.2deg);
+        }
+
+        .polaroid img {
+            width: 100%;
+            border-radius: 6px;
+            display: block;
+            object-fit: cover;
+            max-height: 460px;
+        }
+
+        .photo-caption {
+            margin-top: 14px;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            line-height: 1.6;
+            padding: 0 6px;
+        }
+
+        .polaroid-dots {
+            margin-top: 8px;
+            color: var(--light-blue);
+            font-size: 12px;
+            letter-spacing: 4px;
+        }
+
+        /* Video Section */
+        .video-section {
+            width: 100%;
+            background: #fff;
+            padding: 15px 15px 25px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(35, 75, 122, 0.15);
+            border: 2px solid #d5e2f2;
+            margin-top: 10px;
+        }
+
+        .video-section video {
+            width: 100%;
+            border-radius: 10px;
+            max-height: 500px;
+            background: #000;
+            display: block;
+        }
+
+        .video-caption {
+            margin-top: 16px;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            line-height: 1.7;
+        }
+
+        .footer-note {
+            margin-top: 35px;
+            font-size: 14px;
+            color: #7d96b5;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            z-index: 999;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(720deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" preload="auto">
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- الشاشة الأولى: الباسورد -->
+    <div id="screen-pass" class="screen active">
+        <div class="envelope-closed"></div>
+        <p class="small-label">A LITTLE SOMETHING</p>
+        <h1 class="script-title">just for you</h1>
+        <input type="password" id="pass-input" class="pass-input" placeholder="اكتبي الباسورد هنا...">
+        <button class="btn-primary" onclick="checkPassword()">UNLOCK 🔓</button>
+        <p id="error-msg" class="error-msg"></p>
+    </div>
+
+    <!-- الشاشة الثانية: الظرف المفتوح -->
+    <div id="screen-envelope" class="screen">
+        <div class="envelope-open-wrapper">
+            <div class="env-flap"></div>
+            <div class="env-back"></div>
+            <div class="env-card">
+                <h2>Happy Birthday</h2>
+                <span>Marioma</span>
+            </div>
+            <div class="env-front"></div>
+            <div class="env-heart">💙</div>
+        </div>
+
+        <p class="welcome-joke">
+            بما إن عيد ميلادك جه، حبيت أعملك حاجة كريتيف شوية.. يارب تعجبك بقى 😂❤️
+        </p>
+
+        <button class="btn-primary" onclick="openSurprise()">افتحي المفاجأة 🎁</button>
+    </div>
+
+    <!-- الشاشة الثالثة: الصفحة الرئيسية -->
+    <div id="screen-main" class="screen">
+        <h1 class="main-header">Happy Birthday<br>Marioma</h1>
+
+        <div class="cake-container">
+            <svg viewBox="0 0 260 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M95 28 C92 20, 98 12, 95 6 C101 12, 102 20, 95 28 Z" fill="#4a7ab5"/>
+                <path d="M118 24 C115 16, 121 8, 118 2 C124 8, 125 16, 118 24 Z" fill="#234b7a"/>
+                <path d="M142 24 C139 16, 145 8, 142 2 C148 8, 149 16, 142 24 Z" fill="#4a7ab5"/>
+                <path d="M165 28 C162 20, 168 12, 165 6 C171 12, 172 20, 165 28 Z" fill="#234b7a"/>
+                <rect x="92" y="32" width="6" height="32" rx="3" stroke="#234b7a" stroke-width="2.5" fill="#fff"/>
+                <rect x="115" y="28" width="6" height="36" rx="3" stroke="#234b7a" stroke-width="2.5" fill="#fff"/>
+                <rect x="139" y="28" width="6" height="36" rx="3" stroke="#234b7a" stroke-width="2.5" fill="#fff"/>
+                <rect x="162" y="32" width="6" height="32" rx="3" stroke="#234b7a" stroke-width="2.5" fill="#fff"/>
+                <ellipse cx="130" cy="70" rx="65" ry="16" stroke="#234b7a" stroke-width="2.5" fill="#fff"/>
+                <path d="M65 70 V105 C65 115, 195 115, 195 105 V70" stroke="#234b7a" stroke-width="2.5" fill="#fff"/>
+                <path d="M40 112 C40 102, 65 98, 65 98" stroke="#234b7a" stroke-width="2.5"/>
+                <path d="M220 112 C220 102, 195 98, 195 98" stroke="#234b7a" stroke-width="2.5"/>
+                <path d="M40 112 V155 C40 170, 220 170, 220 155 V112" stroke="#234b7a" stroke-width="2.5" fill="#fff"/>
+                <path d="M40 112 C40 125, 220 125, 220 112" stroke="#234b7a" stroke-width="2.5" fill="none"/>
+                <ellipse cx="130" cy="168" rx="112" ry="14" stroke="#234b7a" stroke-width="2.5"/>
+            </svg>
+        </div>
+
+        <h2 class="sub-script">Happy Birthday</h2>
+
+        <div class="letter-box">
+            <div class="bow-badge">🎀 💙 🎀</div>
+            <p class="letter-text">
+                عيد ميلاد صديقي الصدوق وأقرب حد لياا، كل سنة وإنتِ أكبر داعم ليا، وأكتر حد بيفهمني ومشاركني الوحش والحلو يا مريومة ❤️
+            </p>
+        </div>
+
+        <h3 class="section-heading">Best Song</h3>
+        <div class="music-card">
+            <div class="song-title">صحيح مليانة الدنيا أحضان</div>
+            <div class="song-artist">بهاء سلطان</div>
+            <div class="progress-container" onclick="seekMusic(event)">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <div class="player-controls">
+                <button class="ctrl-btn" onclick="restartFromChorus()" title="إعادة المقطع">⏮</button>
+                <button class="play-pause-btn" id="play-btn" onclick="togglePlay()">⏸</button>
+                <button class="ctrl-btn" onclick="skipForward()" title="تقديم 10 ثواني">⏭</button>
+            </div>
+        </div>
+
+        <h3 class="section-heading">Best Photos</h3>
+        <p style="margin-bottom: 18px; font-weight: 600; color: #4a7ab5;">★ happy birthday !! ★</p>
+
+        <div class="gallery">
+            <div class="polaroid">
+                <img src="jpg1.webp" alt="Memory 1">
+                <p class="photo-caption">أحلى حضن وأحلى ضحكة من القلب بجد ❤️✨</p>
+                <div class="polaroid-dots">★ 💙 ★</div>
+            </div>
+            <div class="polaroid">
+                <img src="jpg2.webp" alt="Memory 2">
+                <p class="photo-caption">طالعين قمر كالعادة من غير أي مجهود 💅😂</p>
+                <div class="polaroid-dots">★ 💙 ★</div>
+            </div>
+            <div class="polaroid">
+                <img src="jpg3.webp" alt="Memory 3">
+                <p class="photo-caption">أحلى وردة لأحلى مريومة في الدنيا 🌸💙</p>
+                <div class="polaroid-dots">★ 💙 ★</div>
+            </div>
+            <div class="polaroid">
+                <img src="jpg4.webp" alt="Memory 4">
+                <p class="photo-caption">التوأم اللي محدش يقدر يفرقهم عن بعض 👯‍♀️🔥</p>
+                <div class="polaroid-dots">★ 💙 ★</div>
+            </div>
+            <div class="polaroid">
+                <img src="jpg5.webp" alt="Memory 5">
+                <p class="photo-caption">ضحكتك دي بالدنيا وما فيها والله 🥰💫</p>
+                <div class="polaroid-dots">★ 💙 ★</div>
+            </div>
+            <div class="polaroid">
+                <img src="jpg6.webp" alt="Memory 6">
+                <p class="photo-caption">أحلى خروجة وأحلى لمة معاكي دايماً ☀️❤️</p>
+                <div class="polaroid-dots">★ 💙 ★</div>
+            </div>
+            <div class="polaroid">
+                <img src="jpg7.webp" alt="Memory 7">
+                <p class="photo-caption">طبعاً لازم الهبل والضحك بتاعنا يظهر في الصور 😂🤪</p>
+                <div class="polaroid-dots">★ 💙 ★</div>
+            </div>
+            <div class="polaroid">
+                <img src="jpg8.webp" alt="Memory 8">
+                <p class="photo-caption">أجدع صاحبة وأقرب أخت لقلبي دايماً 🖤🫂</p>
+                <div class="polaroid-dots">★ 💙 ★</div>
+            </div>
+            <div class="polaroid">
+                <img src="jpg9.webp" alt="Memory 9">
+                <p class="photo-caption">مفيش يوم بيعدي معاكي غير وبيسيب ذكرى حلوة 🌸💫</p>
+                <div class="polaroid-dots">★ 💙 ★</div>
+            </div>
+            <div class="polaroid">
+                <img src="jpg10.webp" alt="Memory 10">
+                <p class="photo-caption">كل سنة وإحنا مع بعض وبنضحك من قلبنا كده 🎄❤️</p>
+                <div class="polaroid-dots">★ 💙 ★</div>
+            </div>
+        </div>
+
+        <h3 class="section-sub-ar">ذكرياتنا سوا 🎞️✨</h3>
+        <div class="video-section">
+            <video id="memory-video" controls playsinline>
+                <source src="video.mp4" type="video/mp4">
+                متصفحك لا يدعم تشغيل الفيديو.
+            </video>
+            <p class="video-caption">
+                حبيت أختم بالفيديو ده عشان ده من أكتر الفيديوهات اللي بحبها بجد 🥹❤️
+            </p>
+        </div>
+
+        <p class="footer-note">made with love for Marioma 💙</p>
+    </div>
+
+    <script>
+        const SONG_START_SECONDS = 52; 
+
+        const music = document.getElementById('bg-music');
+        const playBtn = document.getElementById('play-btn');
+        const progressBar = document.getElementById('progress-bar');
+        const memoryVideo = document.getElementById('memory-video');
+        let wasPlayingBeforeVideo = false;
+
+        document.getElementById('pass-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') checkPassword();
+        });
+
+        function checkPassword() {
+            const input = document.getElementById('pass-input').value.trim().toLowerCase();
+            const errorMsg = document.getElementById('error-msg');
+            if (input === 'marioma') {
+                switchScreen('screen-pass', 'screen-envelope');
+            } else {
+                errorMsg.textContent = 'الباسورد غلط يا مريومة! جربي تاني 😉';
+            }
+        }
+
+        function openSurprise() {
+            switchScreen('screen-envelope', 'screen-main');
+            launchConfetti();
+            startMusicAtChorus();
+        }
+
+        function switchScreen(fromId, toId) {
+            document.getElementById(fromId).classList.remove('active');
+            document.getElementById(toId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function startMusicAtChorus() {
+            music.currentTime = SONG_START_SECONDS;
+            music.play().then(() => {
+                playBtn.textContent = '⏸';
+            }).catch(() => {
+                playBtn.textContent = '▶';
+            });
+        }
+
+        function togglePlay() {
+            if (music.paused) {
+                music.play();
+                playBtn.textContent = '⏸';
+            } else {
+                music.pause();
+                playBtn.textContent = '▶';
+            }
+        }
+
+        function restartFromChorus() {
+            music.currentTime = SONG_START_SECONDS;
+            music.play();
+            playBtn.textContent = '⏸';
+        }
+
+        function skipForward() {
+            music.currentTime += 10;
+        }
+
+        music.addEventListener('timeupdate', () => {
+            if (music.duration) {
+                const percent = (music.currentTime / music.duration) * 100;
+                progressBar.style.width = percent + '%';
+            }
+        });
+
+        function seekMusic(e) {
+            const rect = e.currentTarget.getBoundingClientRect();
+            const clickX = e.clientX - rect.left;
+            const width = rect.width;
+            if (music.duration) {
+                music.currentTime = (clickX / width) * music.duration;
+            }
+        }
+
+        memoryVideo.addEventListener('play', () => {
+            if (!music.paused) {
+                wasPlayingBeforeVideo = true;
+                music.pause();
+                playBtn.textContent = '▶';
+            }
+        });
+
+        memoryVideo.addEventListener('pause', () => {
+            if (wasPlayingBeforeVideo && memoryVideo.ended) {
+                music.play();
+                playBtn.textContent = '⏸';
+                wasPlayingBeforeVideo = false;
+            }
+        });
+
+        function launchConfetti() {
+            const colors = ['#234b7a', '#4a7ab5', '#8bb4e8', '#ffd166', '#ffffff'];
+            for (let i = 0; i < 65; i++) {
+                const conf = document.createElement('div');
+                conf.classList.add('confetti');
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.animationDuration = (Math.random() * 2 + 2.5) + 's';
+                conf.style.opacity = Math.random();
+                document.body.appendChild(conf);
+                setTimeout(() => conf.remove(), 5000);
+            }
+        }
+    </script>
+</body>
+</html>
